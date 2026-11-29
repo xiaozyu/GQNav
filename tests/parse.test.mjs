@@ -1,0 +1,10 @@
+import { parseLine, parseSheet } from '../js/core/parse.js';
+let fail = 0; const eq = (a, b, m) => { if (JSON.stringify(a) !== JSON.stringify(b)) { fail++; console.log('✗', m, JSON.stringify(a)); } };
+eq(parseLine('4558CC45 10-12 ND'), { code: 'G4558CC45', time: '10-12', note: '', isND: true }, '一行：圖號＋時間＋ND');
+eq(parseLine('G4459EE20 1314 東晉路203巷7號'), { code: 'G4459EE20', time: '13-14', note: '東晉路203巷7號', isND: false }, '一行：緊湊時間＋地址');
+const sheet = `施工地點\n08:00-10:00\n10:00-12:00\nG4859DC86 大雅通山路72號東2m\nND G4558CC45 六路三街39號邊\n每頁 10 筆`;
+const r = parseSheet(sheet);
+eq(r.map(t => [t.code, t.time, t.isND]), [['G4859DC86', '08-10', false], ['G4558CC45', '10-12', true]], '整段：時間先進先出配對');
+eq(parseSheet(sheet, r).length, 0, '重複匯入不會重複');
+console.log(fail ? `❌ ${fail} 項失敗` : '✅ 派工單解析全部通過');
+process.exitCode = fail ? 1 : 0;
