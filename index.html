@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="巨擎導航">
+  <title>巨擎導航</title>
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <!-- 上半部：工單 -->
+  <header id="top">
+    <div class="bar">
+      <button id="btn-import" class="tb blue">📋 匯入</button>
+      <button id="btn-clear" class="tb quiet">清空</button>
+      <button id="btn-cal" class="tb">📅 月紀錄</button>
+    </div>
+    <div id="day-banner"><span id="day-text"></span><button id="btn-today" class="chip">↩ 回到今日</button></div>
+    <div class="inrow">
+      <span id="prefix">G</span>
+      <input id="task-input" placeholder="輸入圖號／時間／ND 或中文地址" autocomplete="off" spellcheck="false">
+      <button id="btn-add" class="tb green">＋新增</button>
+    </div>
+    <div id="task-list"></div>
+    <div class="bar"><button id="btn-nav" class="tb green wide">🚗 開始導航</button></div>
+  </header>
+  <!-- 下半部：地圖 -->
+  <main id="map-wrap">
+    <div id="map"></div>
+    <div id="fabs"></div>
+    <div id="ver"></div>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
