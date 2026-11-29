@@ -1,6 +1,6 @@
 // 資料層：IndexedDB（取代 localStorage）。每筆工單一筆紀錄，改一筆只寫一筆，不會整包轉文字、不會撞 5MB 上限
 // 資料庫名 gqnav2：跟舊版巨擎導航（同網域）的資料分開，互不干擾
-const DB_NAME = 'gqnav2', DB_VER = 1;
+const DB_NAME = 'gqnav2', DB_VER = 2;   // v2：加 cadvec（圖資向量快取）
 let dbp = null;
 
 export function openDb() {
@@ -11,6 +11,7 @@ export function openDb() {
       const d = q.result;
       if (!d.objectStoreNames.contains('tasks')) d.createObjectStore('tasks', { keyPath: 'id' }).createIndex('date', 'date');
       if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+      if (!d.objectStoreNames.contains('cadvec')) d.createObjectStore('cadvec');
     };
     q.onsuccess = () => res(q.result);
     q.onerror = () => rej(q.error);

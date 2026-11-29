@@ -92,3 +92,11 @@ body.full #top { margin-top: -100vh; position: absolute; visibility: hidden; }
   #top { width: 400px; height: 100dvh; } #task-list { max-height: none; flex: 1; }
   #map-wrap { border-top: none; border-left: 1px solid var(--line2); }
 }
+
+/* 圖資 */
+.cadst{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:900;background:rgba(15,23,42,.85);color:#fde68a;font-size:13px;padding:5px 12px;border-radius:14px;pointer-events:none}
+.cal-v{text-align:center;font-size:15px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.cal-pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin-bottom:10px}
+.cal-pad .btn{height:52px;font-size:20px;padding:0}
+.cal-pad [data-r]{font-size:13px}
+.cal-st{display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px}
